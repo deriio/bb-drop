@@ -1,0 +1,8 @@
+name = "bb-drop-relay"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bb-drop-db"
+database_id = "bacbe0d1-8ee0-4c7c-9cc1-6660e6518eb9"
