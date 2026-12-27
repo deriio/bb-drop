@@ -929,8 +929,8 @@ function DropPage() {
                   : "Сообщение или скриншот…"
               }
               className={cn(
-                "min-h-[36px] max-h-32 min-w-0 flex-1 resize-none rounded-md border border-input bg-background px-3 py-2 text-sm leading-5 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring",
-                kind === "command" && "font-mono text-xs",
+                "min-h-[38px] max-h-32 min-w-0 flex-1 resize-none rounded-md border border-input bg-background px-3 py-2 text-base leading-5 text-foreground placeholder:text-muted-foreground touch-manipulation focus:outline-none focus:ring-2 focus:ring-ring sm:text-sm",
+                kind === "command" && "font-mono sm:text-xs",
               )}
             />
 
@@ -984,7 +984,7 @@ function DropPage() {
                   Строка приглашения в 1 вставку (рекомендуется для мамы):
                 </label>
                 <div className="flex gap-2">
-                  <Input readOnly value={inviteModal.inviteString} className="font-mono text-xs" />
+                  <Input readOnly value={inviteModal.inviteString} className="font-mono text-base sm:text-xs" />
                   <Button
                     type="button"
                     onClick={() =>
