@@ -38,7 +38,7 @@ import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-const MAX_CLIENT_FILE_BYTES = 8 * 1024 * 1024; // 8 MiB
+const MAX_CLIENT_FILE_BYTES = 20 * 1024 * 1024; // 20 MiB
 
 interface StagedAttachment {
   name: string;
@@ -390,7 +390,7 @@ function DropPage() {
 
   const stageFile = useCallback(async (file: File) => {
     if (file.size > MAX_CLIENT_FILE_BYTES) {
-      toast.error("Файл слишком большой (максимум 8 МБ)");
+      toast.error("Файл слишком большой (максимум 20 МБ)");
       return;
     }
     const base64 = await fileToBase64(file);

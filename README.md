@@ -7,7 +7,7 @@ End-to-end encrypted **screenshot, command, prompt, agent-reply, and file bridge
 - **6-digit pairing:** Generate a one-time 6-digit code (`482-917`) or a 1-paste invite string (`bbdrop://482917@https://...`). No IP addresses, ports, or firewall prompts.
 - **Offline delivery:** Works even when one laptop is closed or sleeping, and across different networks.
 - **Built for BB IDE:**
-  - `Cmd+V` / `Ctrl+V` screenshots and drag-and-drop files (`.md`, docs, images up to 8 MiB).
+  - `Cmd+V` / `Ctrl+V` screenshots and drag-and-drop files (`.md`, docs, images up to 20 MiB).
   - **1-click handoff to an agent:** spawn a new thread or send into an existing thread with the screenshot/file already attached.
   - **1-click forward from any BB thread:** send an agent reply or prompt straight to BB Drop via the message action button.
 

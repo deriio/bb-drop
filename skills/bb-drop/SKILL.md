@@ -15,4 +15,4 @@ bb bb-drop send "<text>" [--kind note|command|agent-reply] [--file <path>] [--js
 
 - Always check `bb bb-drop status --json` first if unsure whether a room is paired.
 - Use `--kind command` when sending a command or prompt meant to be run on the partner's machine.
-- Use `--file <path>` to attach screenshots, Markdown files, or documents up to 8 MiB.
+- Use `--file <path>` to attach screenshots, Markdown files, or documents up to 20 MiB.

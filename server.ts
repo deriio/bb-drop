@@ -18,7 +18,7 @@ import {
 } from "./lib/crypto.js";
 import { RelayClient } from "./lib/relay-client.js";
 
-const MAX_ATTACHMENT_BYTES = 8 * 1024 * 1024; // 8 MiB
+const MAX_ATTACHMENT_BYTES = 20 * 1024 * 1024; // 20 MiB
 const POLL_INTERVAL_MS = 3_500;
 const DROP_UPDATED_CHANNEL = "drop-updated";
 

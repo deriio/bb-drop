@@ -5,7 +5,7 @@ export interface Env {
 const INVITE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 const RETENTION_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 const MAX_CHUNK_BASE64_LEN = 800_000; // ~585 KiB binary per chunk
-const MAX_CHUNKS_PER_BLOB = 20; // ~10 MiB max encrypted file
+const MAX_CHUNKS_PER_BLOB = 45; // ~22.5 MiB max encrypted file (covers 20 MiB plaintext)
 
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
