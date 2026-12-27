@@ -159,9 +159,10 @@ function PairingView({
     setBusy(true);
     setError(null);
     try {
+      const trimmedRelay = relayUrl.trim();
       await rpc.call("room_join", {
         codeOrInvite: codeOrInvite.trim(),
-        relayUrl: looksLikeFullInvite ? undefined : relayUrl.trim() || undefined,
+        ...(!looksLikeFullInvite && trimmedRelay ? { relayUrl: trimmedRelay } : {}),
         displayName: displayName.trim() || "Partner",
       });
       toast.success("Подключено к комнате BB Drop");
@@ -448,13 +449,15 @@ function DropPage() {
       await rpc.call("messages_send", {
         kind: effectiveKind,
         text: text.trim(),
-        attachment: staged
+        ...(staged
           ? {
-              name: staged.name,
-              mimeType: staged.mimeType,
-              base64: staged.base64,
+              attachment: {
+                name: staged.name,
+                mimeType: staged.mimeType,
+                base64: staged.base64,
+              },
             }
-          : undefined,
+          : {}),
       });
       setText("");
       setStaged(null);
