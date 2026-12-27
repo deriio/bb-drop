@@ -894,26 +894,50 @@ export default async function plugin(bb: BbPluginApi) {
     },
 
     async threads_list_recent() {
-      const [threadsPage, projects] = await Promise.all([
-        bb.sdk.threads.list({ limit: 12, archived: false }),
-        bb.sdk.projects.list({ includePersonal: true }),
-      ]);
-      const items = Array.isArray(threadsPage) ? threadsPage : (threadsPage as { items?: unknown[] }).items ?? [];
-      const mappedThreads: RecentThread[] = [];
-      for (const raw of items as Array<{
+      const projects = await bb.sdk.projects.list({ includePersonal: true });
+
+      type RawThreadRow = {
         id: string;
         title?: string | null;
         titleFallback?: string | null;
         projectId?: string | null;
         status?: string;
-      }>) {
-        mappedThreads.push({
-          id: raw.id,
-          title: raw.title || raw.titleFallback || `Thread ${raw.id.slice(0, 8)}`,
-          projectId: raw.projectId ?? null,
-          status: raw.status ?? "idle",
+        updatedAt?: number | null;
+        createdAt?: number | null;
+        lastReadAt?: number | null;
+      };
+
+      const allRaw: RawThreadRow[] = [];
+      const pageSize = 100;
+      for (let offset = 0; offset < 400; offset += pageSize) {
+        const page = await bb.sdk.threads.list({
+          limit: pageSize,
+          offset,
+          archived: false,
         });
+        const items = (
+          Array.isArray(page) ? page : (page as { items?: unknown[] }).items ?? []
+        ) as RawThreadRow[];
+        allRaw.push(...items);
+        if (items.length < pageSize) break;
       }
+
+      const sortKey = (t: RawThreadRow): number =>
+        Math.max(t.updatedAt ?? 0, t.lastReadAt ?? 0, t.createdAt ?? 0);
+
+      allRaw.sort((a, b) => {
+        if (a.status === "active" && b.status !== "active") return -1;
+        if (b.status === "active" && a.status !== "active") return 1;
+        return sortKey(b) - sortKey(a);
+      });
+
+      const mappedThreads: RecentThread[] = allRaw.slice(0, 10).map((raw) => ({
+        id: raw.id,
+        title: raw.title || raw.titleFallback || `Thread ${raw.id.slice(0, 8)}`,
+        projectId: raw.projectId ?? null,
+        status: raw.status ?? "idle",
+      }));
+
       return {
         threads: mappedThreads,
         projects: projects.map((p) => ({ id: p.id, name: p.name })),

@@ -18,7 +18,7 @@
     "name": "BB Drop",
     "description": "End-to-end encrypted screenshot, command, prompt, and file drop between two BB IDEs via your own Cloudflare Relay.",
     "branding": {
-      "icon": "Send"
+      "icon": "Sent"
     },
     "server": "./server.ts",
     "app": "./app.tsx"
